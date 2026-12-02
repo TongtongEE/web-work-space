@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import LangImage from "@/components/LangImage";
 import Reveal from "@/components/Reveal";
 import { T } from "@/lib/i18n";
 
@@ -41,9 +40,11 @@ export default function ProductSection5() {
 
       <Reveal direction="up" delay={200}>
         <div className="relative mt-14 aspect-[1628/1160] w-full overflow-hidden">
-          <Image
+          <LangImage
             src="/images/product/photo_frames.png"
-            alt="맞춤형 프레임 디자인 예시 모음"
+            alt="브랜드별 맞춤형 포토프레임 디자인 예시 모음"
+            altEn="Collection of custom photo frame designs made for brands"
+            swapSrc={false}
             fill
             sizes="(min-width: 1280px) 1224px, 100vw"
             className="object-contain"

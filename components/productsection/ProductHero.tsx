@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import LangImage from "@/components/LangImage";
+
 import ArrowButton from "@/components/ArrowButton";
 import Reveal from "@/components/Reveal";
 import { CONTACT_URL } from "@/lib/links";
@@ -25,9 +27,11 @@ export default function ProductHero() {
         sizes="100vw"
         className="hidden object-cover md:block"
       />
-      <Image
+      <LangImage
         src="/images/product/postme_kv_2.jpg"
-        alt="AI 로봇 카메라 키비주얼"
+        alt="포스트미 로봇 포토부스의 로봇암 카메라"
+        altEn="Robot-arm camera of the POSTME robotic photo booth"
+        swapSrc={false}
         fill
         sizes="100vw"
         className="animate-kv-fade hidden object-cover md:block"
@@ -42,9 +46,11 @@ export default function ProductHero() {
         sizes="100vw"
         className="object-cover md:hidden"
       />
-      <Image
+      <LangImage
         src="/images/product/postme_kv_2_m.jpg"
-        alt="AI 로봇 카메라 키비주얼"
+        alt="포스트미 로봇 포토부스의 로봇암 카메라"
+        altEn="Robot-arm camera of the POSTME robotic photo booth"
+        swapSrc={false}
         fill
         sizes="100vw"
         className="animate-kv-fade object-cover md:hidden"

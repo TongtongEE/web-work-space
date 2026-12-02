@@ -15,7 +15,6 @@ const HERO_VIDEOS = [
     id: "moving-angle",
     label: "Moving Angle",
     src: "/videos/hero-1.mp4", 
-    poster: "/videos/hero-1.jpg",
   },
 ] as const;
 
@@ -126,7 +125,6 @@ export default function Hero() {
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         src={currentVideo.src}
-        poster={currentVideo.poster}
         autoPlay
         muted
         playsInline

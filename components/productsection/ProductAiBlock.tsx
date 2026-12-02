@@ -27,6 +27,8 @@ export default function ProductAiBlock({ block }: { block: Block }) {
   const [play, setPlay] = useState(false);
   const { lang } = useLang();
   const tr = (l: Loc) => (lang === "EN" ? l.en : l.ko);
+  /** alt 용 기능명 (제목의 줄바꿈 제거) */
+  const feature = tr(block.title).replace(/\s+/g, " ");
 
   useEffect(() => {
     const el = ref.current;
@@ -65,7 +67,11 @@ export default function ProductAiBlock({ block }: { block: Block }) {
             <Reveal direction="left" delay={120} play={play}>
               <Image
                 src={block.before}
-                alt={tr(block.title)}
+                alt={
+                  lang === "EN"
+                    ? `Original photo before ${feature}`
+                    : `${feature} 적용 전 원본 사진`
+                }
                 width={375}
                 height={400}
                 sizes="(min-width: 768px) 22vw, 45vw"
@@ -78,7 +84,7 @@ export default function ProductAiBlock({ block }: { block: Block }) {
             <Reveal direction="left" delay={340} play={play}>
               <Image
                 src="/images/product/ai_effect.png"
-                alt="AI 변환"
+                alt={lang === "EN" ? "AI processing" : "AI 변환"}
                 width={447}
                 height={447}
                 sizes="(min-width: 768px) 18vw, 38vw"
@@ -106,7 +112,12 @@ export default function ProductAiBlock({ block }: { block: Block }) {
               >
                 <Image
                   src={after.src}
-                  alt={tr(block.title)}
+                  alt={
+                    (lang === "EN"
+                      ? `${feature} result from the AI photo booth`
+                      : `AI 포토부스 ${feature} 결과물`) +
+                    (tr(after.label) ? ` — ${tr(after.label)}` : "")
+                  }
                   width={after.w}
                   height={after.h}
                   sizes="(min-width: 768px) 32vw, 90vw"

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { useLang } from "@/lib/i18n";
+
 /**
  * 고정 비율 박스 안에서 뷰포트 폭에 따라 이미지를 좌측 기준으로 확대/축소.
  * - 넓은 화면(≥toW): scale = maxScale → 인물(좌측)이 프레임을 채우고 우측 여백은 박스 밖으로 잘림
@@ -14,6 +16,7 @@ import { useEffect, useState } from "react";
 export default function BleedZoomImage({
   src,
   alt,
+  altEn,
   ratio,
   sizes,
   side = "left",
@@ -24,6 +27,8 @@ export default function BleedZoomImage({
 }: {
   src: string;
   alt: string;
+  /** 영문 페이지에서 쓸 대체 텍스트 (없으면 alt 그대로) */
+  altEn?: string;
   /** 박스 고정 비율 (예: "1325 / 704") */
   ratio: string;
   sizes?: string;
@@ -55,6 +60,8 @@ export default function BleedZoomImage({
     };
   }, [fromW, toW, maxScale]);
 
+  const { lang } = useLang();
+
   return (
     <div
       className={`relative w-full overflow-hidden ${boxClassName}`}
@@ -62,7 +69,7 @@ export default function BleedZoomImage({
     >
       <Image
         src={src}
-        alt={alt}
+        alt={lang === "EN" && altEn ? altEn : alt}
         fill
         sizes={sizes}
         className={`object-cover ${anchorRight ? "object-right" : "object-left"}`}

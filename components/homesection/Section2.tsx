@@ -249,7 +249,8 @@ export default function Section2() {
   const crowdImage = (
     <BleedZoomImage
       src="/images/section2/attract.jpg"
-      alt="로봇 카메라 앞에 앉아 촬영 중인 인물"
+      alt="로봇 포토부스의 로봇암 카메라 앞에 앉아 촬영 중인 인물"
+      altEn="A person seated in front of the robot-arm camera of the robotic photo booth"
       ratio="1325 / 704"
       sizes="(min-width: 768px) 50vw, 100vw"
       boxClassName="rounded-l-2xl"
@@ -293,7 +294,7 @@ export default function Section2() {
       // 영문은 "1min ~ 3min" 으로 국문("1분 ~ 3분")보다 두 배 넘게 길다.
       // 모바일(md↓)은 박스가 w-full 이라 같은 크기면 테두리를 넘치므로 EN 일 때만 축소.
       // md↑ 는 박스가 w-auto(내용폭)라 넘칠 일이 없어 국문과 같은 크기를 유지한다.
-      // → max-md: 로 모바일 구간에 한정 (lib/i18n.tsx 가 html[lang] 을 갱신)
+      // → max-md: 로 모바일 구간에 한정 (영어 페이지는 <html lang="en"> 으로 빌드됨 — components/SiteShell.tsx)
       valueClass="text-[clamp(64px,16vw,140px)] max-md:[html[lang=en]_&]:text-[clamp(32px,11vw,96px)]"
       iconSrc="/images/section2/icon-rotation.png"
       iconAlt="1회 촬영 소요 시간 아이콘"
@@ -302,7 +303,8 @@ export default function Section2() {
   const turnImage = (
     <BleedZoomImage
       src="/images/section2/rotation.jpg"
-      alt="로봇 카메라 앞에서 자유롭게 촬영 중인 인물"
+      alt="로봇 포토부스의 로봇암 카메라 앞에서 자유롭게 포즈를 취하는 인물"
+      altEn="A person posing freely in front of the robot-arm camera of the robotic photo booth"
       ratio="1137 / 704"
       side="right"
       sizes="(min-width: 768px) 50vw, 100vw"
@@ -353,9 +355,11 @@ export default function Section2() {
           ======================================================== */}
       {/* 태블릿~PC(md↑) */}
       <div className="relative hidden w-full overflow-hidden md:block md:aspect-[1920/754]">
-        <Image
+        <LangImage
           src="/images/section2/ai-tech.jpg"
           alt="태블릿 화면 속 자신의 모습을 바라보는 인물 — AI 인물 트래킹 데모"
+          altEn="A person looking at themselves on a tablet screen — AI subject tracking demo"
+          swapSrc={false}
           fill
           sizes="100vw"
           className="object-cover object-center"
@@ -376,9 +380,11 @@ export default function Section2() {
         </div>
 
         <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden">
-          <Image
+          <LangImage
             src="/images/section2/ai-tech.jpg"
             alt="태블릿 화면 속 자신의 모습을 바라보는 인물 — AI 인물 트래킹 데모"
+            altEn="A person looking at themselves on a tablet screen — AI subject tracking demo"
+            swapSrc={false}
             fill
             sizes="100vw"
             className="object-cover object-left"

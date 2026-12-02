@@ -40,8 +40,6 @@ export default function ProductSection3() {
   const [expanded, setExpanded] = useState<number | null>(null);
   const open = expanded !== null;
   const { lang } = useLang();
-  const label = (b: (typeof BOXES)[number]) =>
-    lang === "EN" ? b.label.en : b.label.ko;
 
   // 모바일 캐러셀 (좌우 스와이프 + 도트 + 5초 자동 전환)
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -82,7 +80,11 @@ export default function ProductSection3() {
       <HoverSwapImage
         normalSrc={langImageSrc(box.normal, lang)}
         hoverSrc={langImageSrc(box.hover, lang)}
-        alt={label(box)}
+        alt={
+          lang === "EN"
+            ? `${box.label.en} robotic photo booth`
+            : `${box.label.ko} 로봇 포토부스`
+        }
         ratio="699 / 567"
         sizes="(min-width: 768px) 50vw, 100vw"
         className="rounded-2xl shadow-[0_10px_20px_rgba(0,0,0,0.12)]"
@@ -181,8 +183,8 @@ export default function ProductSection3() {
                 src={langImageSrc(BOXES[expanded].detail, lang)}
                 alt={
                   lang === "EN"
-                    ? `${BOXES[expanded].label.en} configuration`
-                    : `${BOXES[expanded].label.ko} 상세 구성`
+                    ? `${BOXES[expanded].label.en} robotic photo booth configuration`
+                    : `${BOXES[expanded].label.ko} 로봇 포토부스 상세 구성`
                 }
                 width={BOXES[expanded].detailW}
                 height={BOXES[expanded].detailH}

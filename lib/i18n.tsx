@@ -4,94 +4,25 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
-import { LANG_COOKIE, type Lang } from "@/lib/lang";
+import { switchLangPath, type Lang } from "@/lib/lang";
 
 /* ============================================================
-   다국어(KO/EN) — 전역 언어 상태 + <T> 헬퍼
+   다국어(KO/EN) — 전역 언어 값 + <T> 헬퍼
    ------------------------------------------------------------
-   · output: 'export'(정적 배포)라 서버에서 쿠키를 읽을 수 없다
-     (Next 문서 static-exports "Unsupported Features"). 따라서 언어는
-     전적으로 클라이언트에서 결정한다.
-   · 프리렌더 HTML은 항상 KO → 하이드레이션 직후 저장된 언어로 교체(새로고침 없음).
-   · 저장은 localStorage(주) + 쿠키(구버전 값 승계·폴백) 양쪽에.
+   · 언어는 URL 로 결정된다: 한국어 = / , /product …  /  영어 = /en , /en/product …
+     (검색엔진이 두 언어를 각각 색인할 수 있도록 URL 을 분리 — lib/seo.ts 의 hreflang 참고)
+   · 각 언어의 루트 layout(app/(ko), app/(en))이 자기 언어를 LanguageProvider 에 넘긴다.
+     → 빌드된 HTML 자체가 해당 언어로 만들어지고 <html lang> 도 정적으로 들어간다.
+   · 언어 전환(KO|EN 버튼)은 같은 페이지의 다른 언어 URL 로 이동한다.
    · 서버 컴포넌트는 <T ko en /> 만 심으면 되고, 클라이언트 컴포넌트는
      useLang() 으로 문자열(alt/aria 등)을 직접 고른다.
    ============================================================ */
 
 export type { Lang } from "@/lib/lang";
-
-const DEFAULT_LANG: Lang = "KO";
-
-const isLang = (v: unknown): v is Lang => v === "KO" || v === "EN";
-
-/** 저장된 언어 읽기 — localStorage 우선, 없으면 기존 쿠키에서 승계 */
-function readStoredLang(): Lang | null {
-  try {
-    const saved = window.localStorage.getItem(LANG_COOKIE);
-    if (isLang(saved)) return saved;
-  } catch {
-    // 사파리 프라이빗 모드 등 localStorage 접근 차단 → 쿠키로 폴백
-  }
-  const fromCookie = document.cookie
-    .split("; ")
-    .find((c) => c.startsWith(`${LANG_COOKIE}=`))
-    ?.slice(LANG_COOKIE.length + 1);
-  return isLang(fromCookie) ? fromCookie : null;
-}
-
-function persistLang(l: Lang) {
-  try {
-    window.localStorage.setItem(LANG_COOKIE, l);
-  } catch {
-    // 무시 — 아래 쿠키 저장으로 대체
-  }
-  // 1년 유지 (localStorage를 못 쓰는 환경 대비)
-  document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
-}
-
-/* ---------- 언어 스토어 (useSyncExternalStore용 외부 저장소) ----------
-   렌더 중 localStorage를 매번 읽지 않도록 모듈 스코프에 캐시한다.
-   getSnapshot 은 동일 값에 대해 항상 같은 참조를 반환해야 하므로 문자열만 다룬다. */
-let cached: Lang | null = null;
-const listeners = new Set<() => void>();
-
-function getSnapshot(): Lang {
-  if (cached === null) cached = readStoredLang() ?? DEFAULT_LANG;
-  return cached;
-}
-
-/** 서버·하이드레이션 시점 값 — 프리렌더 HTML과 일치해야 한다 */
-function getServerSnapshot(): Lang {
-  return DEFAULT_LANG;
-}
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  // 다른 탭에서 언어를 바꾼 경우도 반영
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== LANG_COOKIE) return;
-    cached = isLang(e.newValue) ? e.newValue : DEFAULT_LANG;
-    listeners.forEach((l) => l());
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function writeLang(l: Lang) {
-  if (cached === l) return;
-  cached = l;
-  persistLang(l);
-  listeners.forEach((l) => l());
-}
 
 type LangContextValue = {
   lang: Lang;
@@ -101,18 +32,27 @@ type LangContextValue = {
 
 const LangContext = createContext<LangContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  // <html lang> 도 현재 언어에 맞춰 갱신 (스크린 리더·번역기 힌트)
-  useEffect(() => {
-    document.documentElement.lang = lang === "EN" ? "en" : "ko";
-  }, [lang]);
-
-  const setLang = useCallback((l: Lang) => writeLang(l), []);
-  const toggle = useCallback(
-    () => writeLang(lang === "KO" ? "EN" : "KO"),
+export function LanguageProvider({
+  lang,
+  children,
+}: {
+  /** 이 페이지의 언어 (루트 layout 이 지정) */
+  lang: Lang;
+  children: ReactNode;
+}) {
+  const setLang = useCallback(
+    (l: Lang) => {
+      if (l === lang) return;
+      // 언어별 루트 layout 이 달라 어차피 전체 로드가 일어나므로 직접 이동한다.
+      // 보던 섹션(#앵커)은 유지.
+      const { pathname, hash } = window.location;
+      window.location.assign(switchLangPath(pathname, l) + hash);
+    },
     [lang],
+  );
+  const toggle = useCallback(
+    () => setLang(lang === "KO" ? "EN" : "KO"),
+    [lang, setLang],
   );
 
   const value = useMemo(

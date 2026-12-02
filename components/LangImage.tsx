@@ -14,16 +14,19 @@ export default function LangImage({
   src,
   alt,
   altEn,
+  swapSrc = true,
   ...rest
 }: Omit<ImageProps, "src"> & {
   src: string;
   /** 영문일 때 쓸 대체 텍스트 (없으면 alt 그대로) */
   altEn?: string;
+  /** false 면 이미지는 그대로 두고 alt 만 언어에 맞춘다 (문구가 없는 사진·로고용) */
+  swapSrc?: boolean;
 }) {
   const { lang } = useLang();
   return (
     <Image
-      src={langImageSrc(src, lang)}
+      src={swapSrc ? langImageSrc(src, lang) : src}
       alt={lang === "EN" && altEn ? altEn : alt}
       {...rest}
     />

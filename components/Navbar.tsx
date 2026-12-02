@@ -7,9 +7,10 @@ import { useEffect, useState } from "react";
 
 import { CONTACT_URL } from "@/lib/links";
 import { useLang } from "@/lib/i18n";
+import { localizeHref } from "@/lib/lang";
 import { useNotice } from "@/lib/notice";
 
-/** 우측 내부 라우팅 메뉴 */
+/** 우측 내부 라우팅 메뉴 (href 는 한국어 기준 — 영어 페이지에서는 /en 이 붙는다) */
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Product", href: "/product" },
@@ -30,6 +31,12 @@ export default function Navbar() {
   const { visible: noticeVisible, height: noticeHeight } = useNotice();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  /** 현재 언어의 홈 · 메뉴 경로 (영어면 /en , /en/product …) */
+  const homeHref = localizeHref("/", lang);
+  const navLinks = NAV_LINKS.map((link) => ({
+    label: link.label,
+    href: localizeHref(link.href, lang),
+  }));
 
   /** 메뉴 클릭: 이미 해당 페이지면 라우팅 대신 최상단으로 스크롤 (다른 페이지면 기본 이동) */
   const handleNavClick =
@@ -96,13 +103,13 @@ export default function Navbar() {
         {/* 로고 → 메인 홈(hero). 클릭 시 전체 새로고침으로 항상 최상단에서 시작
             (⌘/Ctrl/새 탭 클릭 등은 기본 동작 유지) */}
         <Link
-          href="/"
+          href={homeHref}
           aria-label="POST ME 홈으로 이동 (새로고침)"
           className="transition-opacity hover:opacity-80"
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
             e.preventDefault();
-            window.location.assign("/");
+            window.location.assign(homeHref);
           }}
         >
           <Image
@@ -117,7 +124,7 @@ export default function Navbar() {
 
         {/* 데스크톱 메뉴 (md↑) */}
         <div className="hidden items-center gap-4 md:flex lg:gap-7">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -176,7 +183,7 @@ export default function Navbar() {
         }`}
       >
         <div className={`flex flex-col gap-1 rounded-2xl p-4 ${GLASS}`}>
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}

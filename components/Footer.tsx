@@ -103,7 +103,7 @@ export default function Footer() {
         {/* 3행: SNS */}
         <div className="mt-10">
           <a
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/post___me/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="인스타그램"

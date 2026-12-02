@@ -1,38 +1,36 @@
-import type { Metadata } from "next";
 import Script from "next/script";
-import "./globals.css";
+import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import NoticeBanner from "@/components/NoticeBanner";
 import SmoothScroll from "@/components/SmoothScroll";
 import { LanguageProvider } from "@/lib/i18n";
 import { NoticeProvider } from "@/lib/notice";
 import { GA_MEASUREMENT_ID } from "@/lib/gtag";
+import type { Lang } from "@/lib/lang";
+import { organizationJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "POST ME",
-  description: "POST ME — 크리에이티브 스튜디오",
-  // iOS Safari 자동 감지(전화/주소/날짜/이메일)로 인한 DOM 변형 → 하이드레이션 불일치 방지
-  formatDetection: {
-    telephone: false,
-    date: false,
-    address: false,
-    email: false,
-  },
-};
-
-export default function RootLayout({
+/**
+ * 사이트 공통 뼈대(<html> ~ </html>) — 언어별 루트 layout 이 공유한다.
+ *   app/(ko)/layout.tsx → <SiteShell lang="KO">  ( / , /product , /portfolio )
+ *   app/(en)/layout.tsx → <SiteShell lang="EN">  ( /en , /en/product , /en/portfolio )
+ * output: 'export' 정적 배포라 언어는 URL 로만 구분하고, 각 페이지의 HTML 이
+ * 해당 언어 · <html lang> 으로 빌드된다.
+ */
+export default function SiteShell({
+  lang,
   children,
 }: Readonly<{
+  lang: Lang;
   children: React.ReactNode;
 }>) {
-  // output: 'export' 이므로 프리렌더는 항상 KO로 고정하고,
-  // 저장된 언어(localStorage/쿠키) 반영은 LanguageProvider가 클라이언트에서 처리한다.
   return (
-    <html lang="ko">
+    <html lang={lang === "EN" ? "en" : "ko"}>
       <body>
+        {/* 구조화 데이터(JSON-LD) — 운영사·사이트 정보 (lib/seo.ts) */}
+        <JsonLd data={organizationJsonLd(lang)} />
         {/* 마우스 휠 감가속 스크롤 (components/SmoothScroll.tsx) */}
         <SmoothScroll />
-        <LanguageProvider>
+        <LanguageProvider lang={lang}>
           <NoticeProvider>
             {/* 최상단 공지 배너 (관리자 ON/OFF — lib/notice.tsx) */}
             <NoticeBanner />

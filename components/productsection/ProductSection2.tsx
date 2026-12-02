@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import Reveal from "@/components/Reveal";
-import { T } from "@/lib/i18n";
+import { T, useLang } from "@/lib/i18n";
 
 /* ============================================================
    PRODUCT — SECTION 2 : 공간과 목적에 맞춘 최적의 라인업
@@ -60,6 +60,7 @@ function Card({
   /** 모바일 캐러셀 풀블리드: 이미지를 화면 끝까지(라운드/그림자 제거), 텍스트만 여백 */
   bleed?: boolean;
 }) {
+  const { lang } = useLang();
   return (
     <article className="text-center">
       <div
@@ -69,7 +70,11 @@ function Card({
       >
         <Image
           src={card.src}
-          alt={card.title.ko}
+          alt={
+            lang === "EN"
+              ? `POSTME robotic photo booth — ${card.title.en} model`
+              : `포스트미 로봇 포토부스 ${card.title.ko} 모델`
+          }
           fill
           sizes={bleed ? "100vw" : "(min-width: 640px) 33vw, 90vw"}
           className="object-cover"

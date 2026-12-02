@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LangLink from "@/components/LangLink";
 import type { ReactNode } from "react";
 
 /**
@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
  * 호버 시 버튼이 살짝 커지고(scale) 글자·화살표가 우측으로 이동.
  * - tone: dark(기본, 검정) / brand(브랜드 그린) / outline(투명 채우기 + 화이트 스트로크)
  * - external: 외부 링크(새 탭)
+ * - 내부 경로("/product")는 한국어 기준으로 쓰면 영어 페이지에서 "/en/product" 로 연결된다 (LangLink)
  */
 export default function ArrowButton({
   href,
@@ -32,7 +33,7 @@ export default function ArrowButton({
     : {};
 
   return (
-    <Link
+    <LangLink
       href={href}
       {...externalProps}
       className={`group inline-flex items-center gap-2.5 rounded-full ${toneCls} px-12 py-4 body-sm font-medium transition-transform duration-300 ease-out hover:scale-105 ${className}`}
@@ -46,6 +47,6 @@ export default function ArrowButton({
       >
         →
       </span>
-    </Link>
+    </LangLink>
   );
 }

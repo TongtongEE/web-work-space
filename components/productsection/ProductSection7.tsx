@@ -40,7 +40,8 @@ export default function ProductSection7() {
           <div className="mx-auto hidden w-full max-w-[1652px] md:block">
             <LangImage
               src="/images/product/glamotion.png"
-              alt="GLAMOTION"
+              alt="GLAMOTION — 포스트미 글래모션"
+              altEn="GLAMOTION by POSTME"
               width={1920}
               height={572}
               sizes="100vw"
@@ -57,7 +58,8 @@ export default function ProductSection7() {
           <div className="relative left-1/2 w-[133%] max-w-none -translate-x-1/2 md:hidden">
             <LangImage
               src="/images/product/glamotion_m.png"
-              alt="GLAMOTION"
+              alt="GLAMOTION — 포스트미 글래모션"
+              altEn="GLAMOTION by POSTME"
               width={1376}
               height={561}
               sizes="133vw"

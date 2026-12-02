@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import LangImage from "@/components/LangImage";
 import Reveal from "@/components/Reveal";
 import { T } from "@/lib/i18n";
 
@@ -31,6 +30,10 @@ const ANGLES = [
       ],
     },
     angle: "/images/product/high_angle.jpg",
+    alt: {
+      ko: "하이앵글 포토부스 — 높이 올라간 로봇암 카메라를 올려다보며 브이 포즈를 취하는 인물",
+      en: "High-angle photo booth — a person posing up at the raised robot-arm camera",
+    },
     ratio: "950 / 683",
     angleDir: "left" as const,
     textPad: TEXT_PAD,
@@ -51,6 +54,10 @@ const ANGLES = [
       en: ["From classic head-on framing to dynamic Dutch (tilt) shots using camera rotation. It guarantees stable results, from basic brand-pop-up proof shots to profile-grade quality."],
     },
     angle: "/images/product/normal_angle.jpg",
+    alt: {
+      ko: "노멀앵글 — 눈높이의 로봇 포토부스 카메라 앞에 선 인물",
+      en: "Normal angle — a person in front of the robotic photo booth camera at eye level",
+    },
     ratio: "968 / 683",
     angleDir: "right" as const,
     // 텍스트 블록 좌측 시작점(md:pl) — 값 ↑ = 더 오른쪽. (약 12vw↑부터 샘플 줄바꿈)
@@ -72,6 +79,10 @@ const ANGLES = [
       en: ["A bold low angle looking up from the floor delivers leg-lengthening, perfectly proportioned shots. It offers distinctive compositions only a robot camera can, beyond any ordinary photo booth."],
     },
     angle: "/images/product/low_angle.jpg",
+    alt: {
+      ko: "로우앵글 — 바닥 가까이 내려온 로봇암 카메라를 향해 몸을 숙인 인물",
+      en: "Low angle — a person leaning toward the robot-arm camera lowered near the floor",
+    },
     ratio: "960 / 693",
     angleDir: "left" as const,
     textPad: TEXT_PAD,
@@ -151,9 +162,11 @@ export default function ProductSection4() {
                   className="relative w-full"
                   style={{ aspectRatio: a.ratio }}
                 >
-                  <Image
+                  <LangImage
                     src={a.angle}
-                    alt={a.title.ko}
+                    alt={a.alt.ko}
+                    altEn={a.alt.en}
+                    swapSrc={false}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="object-cover"
@@ -213,9 +226,11 @@ export default function ProductSection4() {
                     style={{ flex: `${s.w} 1 0%` }}
                   >
                     <Reveal direction="up" delay={200 + i * 100}>
-                      <Image
+                      <LangImage
                         src={s.src}
-                        alt={`${a.title.ko} ${i + 1}`}
+                        alt={`로봇 포토부스 ${a.title.ko} 촬영 결과물 예시 ${i + 1}`}
+                        altEn={`Robotic photo booth ${a.title.en.toLowerCase()} sample shot ${i + 1}`}
+                        swapSrc={false}
                         width={s.w}
                         height={s.h}
                         sizes="(min-width: 768px) 30vw, 45vw"

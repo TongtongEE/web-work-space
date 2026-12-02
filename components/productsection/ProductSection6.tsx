@@ -72,7 +72,8 @@ export default function ProductSection6() {
           <div className="relative mx-auto hidden aspect-[1704/559] w-full max-w-[1652px] md:block">
             <LangImage
               src="/images/product/postme_ai.png"
-              alt="POST ME AI"
+              alt="POST ME AI — 포스트미 AI 포토부스 기능"
+              altEn="POST ME AI — AI photo booth features"
               fill
               sizes="100vw"
               className="object-contain"
@@ -82,7 +83,8 @@ export default function ProductSection6() {
           <div className="relative mx-auto aspect-[1578/540] w-[180%] md:hidden items-center left-1/2 -translate-x-1/2">
             <LangImage
               src="/images/product/postme_ai_m.png"
-              alt="POST ME AI"
+              alt="POST ME AI — 포스트미 AI 포토부스 기능"
+              altEn="POST ME AI — AI photo booth features"
               fill
               sizes="100vw"
               className="object-contain"

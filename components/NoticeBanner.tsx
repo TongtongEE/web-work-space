@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import LangLink from "@/components/LangLink";
 
 import { useLang } from "@/lib/i18n";
 import { NOTICE, useNotice } from "@/lib/notice";
@@ -37,7 +37,7 @@ export default function NoticeBanner() {
       className={overlayClass}
     />
   ) : (
-    <Link href={href} aria-label={message} className={overlayClass} />
+    <LangLink href={href} aria-label={message} className={overlayClass} />
   );
 
   return (
