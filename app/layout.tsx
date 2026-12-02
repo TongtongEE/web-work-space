@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import NoticeBanner from "@/components/NoticeBanner";
+import SmoothScroll from "@/components/SmoothScroll";
 import { LanguageProvider } from "@/lib/i18n";
 import { NoticeProvider } from "@/lib/notice";
 import { GA_MEASUREMENT_ID } from "@/lib/gtag";
@@ -29,6 +30,8 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        {/* 마우스 휠 감가속 스크롤 (components/SmoothScroll.tsx) */}
+        <SmoothScroll />
         <LanguageProvider>
           <NoticeProvider>
             {/* 최상단 공지 배너 (관리자 ON/OFF — lib/notice.tsx) */}
