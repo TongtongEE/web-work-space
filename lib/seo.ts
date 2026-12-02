@@ -78,7 +78,7 @@ const PAGE_SEO: Record<
   product: {
     KO: {
       title:
-        "제품 소개 | 로봇암 카메라 렌탈·하이앵글 AI 포토부스 — 포스트미(POSTME)",
+        "제품 소개 | 로봇암 카메라 렌탈·하이앵글 AI 포토부스 — 포스트미",
       description:
         "Kiosk 분리형·일체형과 커스텀 OEM 라인업, 최대 3m 하이앵글 포토부스 촬영, AI 피사체 오토 트래킹, AI 이미지 생성·보정, 맞춤형 포토프레임까지. 포스트미(POSTME) 로봇 포토부스의 제품 구성을 확인하세요.",
     },
@@ -92,9 +92,9 @@ const PAGE_SEO: Record<
   portfolio: {
     KO: {
       title:
-        "포트폴리오 | 팝업스토어·기업행사 포토부스 도입 사례 — 포스트미(POSTME)",
+        "포트폴리오 | 팝업스토어·기업행사 포토부스 도입 사례 — 포스트미",
       description:
-        "글로벌 기업부터 공공·교육기관까지, 포스트미(POSTME) 로봇 포토부스와 함께한 고객사와 팝업스토어·기업행사 포토부스 운영 사례를 소개합니다.",
+        "글로벌 기업부터 공공·교육기관까지, 포스트미 로봇 포토부스와 함께한 고객사와 팝업스토어·기업행사 포토부스 운영 사례를 소개합니다.",
     },
     EN: {
       title:
@@ -211,7 +211,7 @@ export function organizationJsonLd(lang: Lang) {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         url: SITE_URL,
-        name: en ? "POSTME" : "포스트미(POSTME)",
+        name: en ? "POSTME" : "포스트미",
         alternateName: ["POST ME", "포스트미"],
         inLanguage: ["ko", "en"],
         publisher: { "@id": ORG_ID },
@@ -229,13 +229,13 @@ export function serviceJsonLd(lang: Lang) {
     "@id": `${SITE_URL}/#service`,
     name: en
       ? "POSTME Robotic & AI Photo Booth Rental"
-      : "포스트미(POSTME) 로봇 포토부스·AI 포토부스 렌탈",
+      : "포스트미 로봇 포토부스·AI 포토부스 렌탈",
     serviceType: en
       ? "Robotic photo booth rental"
       : "로봇 포토부스 렌탈",
     description: en
       ? "POSTME is a robotic photo booth that shoots with a robot-arm camera and AI subject tracking. We provide AI photo booth rental for pop-up store event activations and brand events, GlamBot-style high-angle photo booth shots from up to 3m, unmanned kiosk operation and custom photo frames."
-      : "포스트미(POSTME)는 로봇암 카메라와 AI 인물 트래킹으로 촬영하는 로봇 포토부스입니다. 팝업스토어 포토부스와 기업행사 포토부스 대여, 로봇암 카메라 렌탈, 최대 3m 높이의 하이앵글 포토부스 촬영, AI 포토부스 이미지 생성·보정, 무인 포토부스 도입, 맞춤형 포토프레임 제작을 제공합니다.",
+      : "포스트미는 로봇암 카메라와 AI 인물 트래킹으로 촬영하는 로봇 포토부스입니다. 팝업스토어 포토부스와 기업행사 포토부스 대여, 로봇암 카메라 렌탈, 최대 3m 높이의 하이앵글 포토부스 촬영, AI 포토부스 이미지 생성·보정, 무인 포토부스 도입, 맞춤형 포토프레임 제작을 제공합니다.",
     url: `${SITE_URL}${pagePath("product", lang)}`,
     image: `${SITE_URL}${OG_IMAGE.url}`,
     inLanguage: en ? "en" : "ko",
