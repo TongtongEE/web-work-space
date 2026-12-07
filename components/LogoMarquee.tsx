@@ -9,14 +9,14 @@ import LangImage from "@/components/LangImage";
  *   (파일이 없어도 레이아웃은 유지됨. 슬롯 크기 고정 + object-contain 이라 로고 비율은 안 깨짐)
  */
 const LOGOS = [
-  { src: "/images/logos/logo-1.png", alt: "더현대(THE HYUNDAI) 로고", altEn: "THE HYUNDAI logo" },
-  { src: "/images/logos/logo-2.png", alt: "두산(DOOSAN) 로고", altEn: "DOOSAN logo" },
-  { src: "/images/logos/logo-3.png", alt: "한화생명 로고", altEn: "Hanwha Life logo" },
-  { src: "/images/logos/logo-4.png", alt: "GS칼텍스 로고", altEn: "GS Caltex logo" },
-  { src: "/images/logos/logo-5.png", alt: "릴리(Lilly) 로고", altEn: "Lilly logo" },
-  { src: "/images/logos/logo-6.png", alt: "조선일보(ChosunMedia) 로고", altEn: "The Chosun Ilbo (ChosunMedia) logo" },
-  { src: "/images/logos/logo-7.png", alt: "레드햇(Red Hat) 로고", altEn: "Red Hat logo" },
-  { src: "/images/logos/logo-8.png", alt: "DDP(동대문디자인플라자) 로고", altEn: "DDP (Dongdaemun Design Plaza) logo" },
+  { src: "/images/logos/logo-1.png", alt: "더현대", altEn: "THE HYUNDAI" },
+  { src: "/images/logos/logo-2.png", alt: "두산", altEn: "DOOSAN" },
+  { src: "/images/logos/logo-3.png", alt: "한화생명", altEn: "Hanwha Life" },
+  { src: "/images/logos/logo-4.png", alt: "GS칼텍스", altEn: "GS Caltex" },
+  { src: "/images/logos/logo-5.png", alt: "릴리", altEn: "Lilly" },
+  { src: "/images/logos/logo-6.png", alt: "조선일보", altEn: "The Chosun Ilbo" },
+  { src: "/images/logos/logo-7.png", alt: "레드햇", altEn: "Red Hat" },
+  { src: "/images/logos/logo-8.png", alt: "DDP", altEn: "DDP" },
 ] as const;
 
 export default function LogoMarquee() {
