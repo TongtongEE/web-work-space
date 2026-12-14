@@ -32,7 +32,7 @@ export default function ArrowButton({
       : tone === "outline"
         ? "border border-white/80 text-white hover:bg-white/10"
         : tone === "outline-dark"
-          ? "border border-ink/80 bg-white/0 text-ink hover:bg-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          ? "border border-ink/80 bg-white/0 text-ink hover:bg-white shadow-[0_8px_24px_rgba(0,0,0,0.1)]"
           : "bg-ink text-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]";
 
   const cls = `group inline-flex items-center gap-2.5 rounded-full ${toneCls} px-12 py-4 body-sm font-medium transition-transform duration-300 ease-out hover:scale-105 ${className}`;
