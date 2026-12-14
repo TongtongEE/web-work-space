@@ -2,9 +2,9 @@ import Image from "next/image";
 
 import LangImage from "@/components/LangImage";
 
-import ArrowButton from "@/components/ArrowButton";
+import ArrowButton, { PAIR_BUTTON_CLS } from "@/components/ArrowButton";
 import Reveal from "@/components/Reveal";
-import { CONTACT_URL } from "@/lib/links";
+import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 import { T } from "@/lib/i18n";
 
 /* ============================================================
@@ -78,8 +78,21 @@ export default function ProductHero() {
             className="mt-4 block h-auto w-[min(70vw,460px)] mx-auto md:mx-0"
           />
 
-          <div className="mt-10 flex justify-center md:justify-start">
-            <ArrowButton href={CONTACT_URL} tone="outline" external>
+          {/* (좌) 제품소개서 → · (우) 문의하기 → — 모바일도 한 줄 */}
+          <div className="mt-10 flex items-center justify-center gap-2 md:justify-start md:gap-4">
+            <ArrowButton
+              href={DECK_PAGE}
+              tone="outline"
+              className={PAIR_BUTTON_CLS}
+            >
+              <T ko="제품소개서" en="Product Deck" />
+            </ArrowButton>
+            <ArrowButton
+              href={CONTACT_URL}
+              tone="brand"
+              external
+              className={PAIR_BUTTON_CLS}
+            >
               <T ko="문의하기" en="Contact" />
             </ArrowButton>
           </div>

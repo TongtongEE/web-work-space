@@ -1,8 +1,8 @@
-import ArrowButton from "@/components/ArrowButton";
+import ArrowButton, { PAIR_BUTTON_CLS } from "@/components/ArrowButton";
 import InViewVideo from "@/components/InViewVideo";
 import LangImage from "@/components/LangImage";
 import Reveal from "@/components/Reveal";
-import { CONTACT_URL } from "@/lib/links";
+import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 import { T } from "@/lib/i18n";
 
 /* ============================================================
@@ -158,9 +158,24 @@ export default function ProductSection7() {
           ))}
         </div>
 
-        {/* 하단 버튼 */}
-        <Reveal direction="up" className="mt-24 flex justify-center md:mt-32">
-          <ArrowButton href={CONTACT_URL} tone="brand" external>
+        {/* 하단 버튼 — (좌) 제품소개서 → · (우) 문의하기 → (메인과 동일, 모바일도 한 줄) */}
+        <Reveal
+          direction="up"
+          className="mt-24 flex items-center justify-center gap-2 md:mt-32 md:gap-4"
+        >
+          <ArrowButton
+            href={DECK_PAGE}
+            tone="outline-dark"
+            className={PAIR_BUTTON_CLS}
+          >
+            <T ko="제품소개서" en="Product Deck" />
+          </ArrowButton>
+          <ArrowButton
+            href={CONTACT_URL}
+            tone="brand"
+            external
+            className={PAIR_BUTTON_CLS}
+          >
             <T ko="문의하기" en="Contact" />
           </ArrowButton>
         </Reveal>

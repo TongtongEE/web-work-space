@@ -15,6 +15,7 @@ const PRIORITY: Record<PageKey, number> = {
   home: 1,
   product: 0.9,
   portfolio: 0.8,
+  deck: 0.6,
 };
 
 /** 한국어·영어 전 페이지 + 서로의 언어 버전(hreflang) 연결 */

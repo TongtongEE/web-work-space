@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { CONTACT_URL } from "@/lib/links";
+import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 import { useLang } from "@/lib/i18n";
 import { localizeHref } from "@/lib/lang";
 import { useNotice } from "@/lib/notice";
@@ -23,7 +23,7 @@ const GLASS =
 
 /**
  * 상단 고정 네비게이션 바
- * - 데스크톱(md↑): 로고 + Home·Product·Portfolio·Contact·KO/EN 한 줄
+ * - 데스크톱(md↑): 로고 + Home·Product·Portfolio·Product Deck·Contact·KO/EN 한 줄
  * - 모바일(md↓): 로고 + 햄버거 → 탭 시 드로어 펼침
  */
 export default function Navbar() {
@@ -105,7 +105,7 @@ export default function Navbar() {
         <Link
           href={homeHref}
           aria-label="POST ME 홈으로 이동 (새로고침)"
-          className="transition-opacity hover:opacity-80"
+          className="shrink-0 transition-opacity hover:opacity-80"
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
             e.preventDefault();
@@ -118,12 +118,13 @@ export default function Navbar() {
             width={130}
             height={32}
             priority
-            className="h-6 w-auto md:h-7"
+            className="h-6 w-auto lg:h-7"
           />
         </Link>
 
         {/* 데스크톱 메뉴 (md↑) */}
-        <div className="hidden items-center gap-4 md:flex lg:gap-7">
+        {/* 태블릿 폭(md~lg)은 Product Deck 이 추가되어 좁으므로 간격·pill 여백·글자(14px)·로고를 줄인다 */}
+        <div className="hidden items-center gap-2.5 md:flex lg:gap-7 max-lg:[&>a]:text-[14px]">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -135,12 +136,21 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {/* Contact — 강조 pill, 외부 문의 페이지(cineticmotion.com) 새 탭 연결 */}
+          {/* Product Deck — Contact 와 같은 pill, 색만 화이트. 클릭 시 제품소개서 다운로드 페이지로 이동 */}
+          <Link
+            href={localizeHref(DECK_PAGE, lang)}
+            className="body-sm whitespace-nowrap rounded-full border border-white bg-transparent px-3 py-1 lg:px-4 text-white transition-colors duration-300 hover:bg-white hover:text-ink"
+          >
+            Product Deck
+          </Link>
+
+          {/* Contact — 강조 pill, 외부 문의 페이지(cineticmotion.com) 새 탭 연결
+              · lg:-ml-4 = Product Deck 과의 간격만 좁힘 (메뉴 간격 28px → 12px). 숫자를 키우면 더 붙는다 */}
           <a
             href={CONTACT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="body-sm rounded-full border border-brand bg-transparent px-4 py-1 text-white transition-colors duration-300 hover:bg-brand hover:text-ink"
+            className="body-sm rounded-full border border-brand bg-transparent px-3 py-1 lg:px-4 lg:-ml-4 text-white transition-colors duration-300 hover:bg-brand hover:text-ink"
           >
             Contact
           </a>
@@ -196,6 +206,14 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+
+          <Link
+            href={localizeHref(DECK_PAGE, lang)}
+            onClick={() => setOpen(false)}
+            className="mt-1 rounded-xl border border-white px-4 py-3 text-center font-medium text-white transition-colors hover:bg-white hover:text-ink"
+          >
+            Product Deck
+          </Link>
 
           <a
             href={CONTACT_URL}

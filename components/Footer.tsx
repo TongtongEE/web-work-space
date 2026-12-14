@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import LangLink from "@/components/LangLink";
 import { T } from "@/lib/i18n";
+import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 
 /* ============================================================
    전역 푸터
@@ -17,6 +19,13 @@ const POLICY_LINKS = [
   { label: { ko: "법적 고지", en: "Legal Notice" }, href: "/legal" },
 ] as const;
 
+/** 푸터 메뉴 (href 는 한국어 기준 — 영어 페이지에서는 /en 이 붙는다) */
+const FOOTER_NAV = [
+  { label: "Home", href: "/" },
+  { label: "Product", href: "/product" },
+  { label: "Portfolio", href: "/portfolio" },
+] as const;
+
 const SITE_URL = "https://www.cineticmotion.com";
 const EMAIL = "info@cineticmotion.com";
 
@@ -24,7 +33,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-black/10 bg-[#f5f5f5]">
       <div className={`mx-auto max-w-[1920px] ${GUTTER} py-12`}>
-        {/* 1행: 저작권 | 정책 링크 (모바일 세로 스택) */}
+        {/* 1행: (좌) 저작권 | (우) 메뉴 줄 (모바일 세로 스택) */}
         <div className="flex flex-col gap-3 text-xs text-ink-soft md:text-sm md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4">
           <p>
             <T
@@ -32,6 +41,40 @@ export default function Footer() {
               en="Copyright © 2026 cinetic motion Inc. All rights reserved."
             />
           </p>
+          {/* 메뉴: Home | Product | Portfolio | Product Deck | Contact — md↑ 저작권 줄의 우측 / 모바일은 저작권 아래 */}
+          <nav className="flex flex-wrap items-center gap-x-1.5 gap-y-2 font-medium md:justify-end md:gap-x-4 md:text-sm">
+            {FOOTER_NAV.map((link) => (
+              <span key={link.href} className="flex items-center gap-x-1.5 md:gap-x-4">
+                <LangLink
+                  href={link.href}
+                  className="transition-colors hover:text-ink"
+                >
+                  {link.label}
+                </LangLink>
+                <span aria-hidden="true" className="text-black/20">
+                  |
+                </span>
+              </span>
+            ))}
+            <LangLink
+              href={DECK_PAGE}
+              className="transition-colors hover:text-ink"
+            >
+              Product Deck
+            </LangLink>
+            <span aria-hidden="true" className="text-black/20">
+              |
+            </span>
+            {/* Contact — 네비바와 같이 외부 문의 페이지(새 탭) */}
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-ink"
+            >
+              Contact
+            </a>
+          </nav>
           {/* 정책 링크(개인정보 처리방침·이용약관·법적 고지) — 페이지 준비 전까지 숨김.
               복구 시 nav의 "hidden" 클래스만 제거하세요. */}
           <nav className="hidden flex-wrap items-center gap-x-4 gap-y-2">

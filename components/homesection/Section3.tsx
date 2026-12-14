@@ -1,8 +1,8 @@
-import ArrowButton from "@/components/ArrowButton";
+import ArrowButton, { PAIR_BUTTON_CLS } from "@/components/ArrowButton";
 import CountUp from "@/components/CountUp";
 import LogoMarquee from "@/components/LogoMarquee";
 import Reveal from "@/components/Reveal";
-import { CONTACT_URL } from "@/lib/links";
+import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 import { T } from "@/lib/i18n";
 
 /* ============================================================
@@ -103,21 +103,35 @@ export default function Section3() {
       </div>
 
       {/* CTA 버튼 — 섹션2 버튼과 동일(스크롤 up 등장, 호버 확대+이동) */}
-      {/* 모바일은 세로 스택(gap-24), md↑ 는 가로 한 줄(gap-4).
+      {/* 1행: 포트폴리오 / 2행: (좌) 제품소개서 → · (우) 문의하기 →
+          · 2행은 모바일에서도 한 줄 — PAIR_BUTTON_CLS 로 모바일에서만 버튼을 조금 줄인다.
+          · 포트폴리오와 2행 사이 세로 간격: 모바일 gap-24 / md↑ md:gap-* (값을 키우면 더 멀어진다).
           · items-center 필수 — flex 기본값 align-items:stretch 라 이게 없으면
-            줄 높이에 맞춰 버튼이 위아래로 늘어난다(비율 깨짐).
-          · 이전에는 flex-wrap + 둘째 버튼 mt-20 으로 간격을 줬는데,
-            폭이 애매할 때 두 버튼이 같은 줄에 남아 첫 버튼만 늘어나는 문제가 있었다. */}
+            줄 높이에 맞춰 버튼이 위아래로 늘어난다(비율 깨짐). */}
       <Reveal
         direction="up"
-        className="flex flex-col items-center justify-center gap-24 pb-24 pt-14 md:flex-row md:gap-4 md:pb-32"
+        className="flex flex-col items-center justify-center gap-24 pb-24 pt-14 md:gap-46 md:pb-32"
       >
         <ArrowButton href="/portfolio">
           <T ko="포트폴리오" en="Portfolio" />
         </ArrowButton>
-        <ArrowButton href={CONTACT_URL} tone="brand" external>
-          <T ko="문의하기" en="Contact" />
-        </ArrowButton>
+        <div className="flex items-center justify-center gap-2 md:gap-4">
+          <ArrowButton
+            href={DECK_PAGE}
+            tone="outline-dark"
+            className={PAIR_BUTTON_CLS}
+          >
+            <T ko="제품소개서" en="Product Deck" />
+          </ArrowButton>
+          <ArrowButton
+            href={CONTACT_URL}
+            tone="brand"
+            external
+            className={PAIR_BUTTON_CLS}
+          >
+            <T ko="문의하기" en="Contact" />
+          </ArrowButton>
+        </div>
       </Reveal>
     </section>
   );

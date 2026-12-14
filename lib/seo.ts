@@ -21,13 +21,14 @@ const OG_IMAGE = {
   height: 956,
 };
 
-export type PageKey = "home" | "product" | "portfolio";
+export type PageKey = "home" | "product" | "portfolio" | "deck";
 
 /** 각 페이지의 한국어 기준 경로 */
 export const PAGE_PATH: Record<PageKey, string> = {
   home: "/",
   product: "/product",
   portfolio: "/portfolio",
+  deck: "/product-deck",
 };
 
 const KEYWORDS: Record<Lang, string[]> = {
@@ -101,6 +102,18 @@ const PAGE_SEO: Record<
         "Portfolio | Pop-up Store & Brand Event Activations — POSTME Robotic Photo Booth",
       description:
         "From global enterprises to public and educational institutions — see the clients and pop-up store event activations powered by the POSTME robotic and AI photo booth.",
+    },
+  },
+  deck: {
+    KO: {
+      title: "제품소개서 다운로드 | 로봇 포토부스·AI 포토부스 — 포스트미",
+      description:
+        "포스트미 로봇 포토부스 제품소개서를 받아보세요. 간단한 정보를 입력하신 후 제품 구성과 도입 사례가 담긴 소개서를 바로 다운로드하실 수 있습니다.",
+    },
+    EN: {
+      title: "Product Deck Download | Robotic & AI Photo Booth — POSTME",
+      description:
+        "Get the POSTME robotic photo booth product deck. Fill in a few details and download the deck covering the product lineup and activation cases right away.",
     },
   },
 };
