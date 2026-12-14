@@ -16,7 +16,7 @@ import {
 
    · enabled     : true = 배너 노출 / false = 완전히 숨김(DOM에도 없음)
    · id          : 공지 내용을 새로 쓸 때마다 값을 바꿔주세요.
-                   → 이전 공지를 [X]로 닫았던 방문자에게도 새 공지가 다시 보입니다.
+                   → 이전 공지를 [오늘 하루 그만보기]로 숨긴 방문자에게도 새 공지가 다시 보입니다.
    · text        : 흐르는 문구 (ko = 한국어 / en = 영어)
    · href        : 배너를 클릭했을 때 이동할 랜딩 페이지 주소.
                    ┌ 공란("") → 링크 없이 공지 문구만 표시 (클릭 불가)
@@ -52,16 +52,22 @@ export const NOTICE: NoticeConfig = {
   repeat: 1,
 };
 
-/** 방문자가 닫은 공지를 기억하는 키 (세션 단위 — 브라우저 탭을 닫으면 초기화) */
-const DISMISS_KEY = "postme.notice.dismissed";
+/* 닫기 동작 두 가지
+   · [X]                  : 지금 화면에서만 닫는다. 저장하지 않으므로 새로고침하면 다시 보인다.
+   · [오늘 하루 그만보기] : 누른 시점부터 HIDE_HOURS 시간 동안 숨긴다. (브라우저에 저장) */
+const HIDE_KEY = "postme.notice.hideUntil";
+/** [오늘 하루 그만보기] 로 숨기는 시간 */
+const HIDE_HOURS = 24;
 
 type NoticeContextValue = {
   /** 지금 배너가 보이는 상태인지 (관리자 ON + 사용자가 닫지 않음) */
   visible: boolean;
   /** 배너 높이 px — 네비게이션 바가 이만큼 아래로 내려감 */
   height: number;
-  /** [X] 버튼 — 배너 닫기 */
+  /** [X] 버튼 — 지금 화면에서만 닫기 (새로고침하면 다시 보임) */
   close: () => void;
+  /** [오늘 하루 그만보기] 버튼 — 24시간 동안 숨김 */
+  hideForDay: () => void;
 };
 
 const NoticeContext = createContext<NoticeContextValue | null>(null);
@@ -69,18 +75,24 @@ const NoticeContext = createContext<NoticeContextValue | null>(null);
 /* ---------- 닫힘 상태 스토어 (useSyncExternalStore용 외부 저장소) ----------
    lib/i18n.tsx 의 언어 스토어와 같은 방식.
    output: 'export'(정적 배포)라 프리렌더 HTML은 항상 "열린 상태"로 만들어지고,
-   닫았던 기록(sessionStorage)은 하이드레이션 직후 클라이언트에서만 반영된다. */
+   숨김 기록(localStorage)은 하이드레이션 직후 클라이언트에서만 반영된다. */
 let dismissedCache: boolean | null = null;
 const listeners = new Set<() => void>();
 
 function getSnapshot(): boolean {
   if (dismissedCache === null) {
+    dismissedCache = false;
     try {
+      // 저장 형식: { id: 공지 id, until: 숨김 종료 시각(ms) }
+      const saved = JSON.parse(
+        window.localStorage.getItem(HIDE_KEY) ?? "null",
+      ) as { id?: string; until?: number } | null;
       dismissedCache =
-        window.sessionStorage.getItem(DISMISS_KEY) === NOTICE.id;
+        saved?.id === NOTICE.id &&
+        typeof saved.until === "number" &&
+        saved.until > Date.now();
     } catch {
-      // 사파리 프라이빗 모드 등 storage 접근 차단 → 그냥 계속 노출
-      dismissedCache = false;
+      // 사파리 프라이빗 모드 등 storage 접근 차단·깨진 값 → 그냥 계속 노출
     }
   }
   return dismissedCache;
@@ -98,14 +110,23 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function dismissNotice() {
+/** 배너 닫기. remember = true 면 HIDE_HOURS 동안 다시 보이지 않게 저장한다. */
+function dismissNotice(remember: boolean) {
+  if (remember) {
+    try {
+      window.localStorage.setItem(
+        HIDE_KEY,
+        JSON.stringify({
+          id: NOTICE.id,
+          until: Date.now() + HIDE_HOURS * 60 * 60 * 1000,
+        }),
+      );
+    } catch {
+      // 저장 실패해도 현재 화면에서는 닫힌 상태 유지
+    }
+  }
   if (dismissedCache === true) return;
   dismissedCache = true;
-  try {
-    window.sessionStorage.setItem(DISMISS_KEY, NOTICE.id);
-  } catch {
-    // 저장 실패해도 현재 화면에서는 닫힌 상태 유지
-  }
   listeners.forEach((l) => l());
 }
 
@@ -120,13 +141,14 @@ export function NoticeProvider({ children }: { children: ReactNode }) {
     getServerSnapshot,
   );
 
-  const close = useCallback(() => dismissNotice(), []);
+  const close = useCallback(() => dismissNotice(false), []);
+  const hideForDay = useCallback(() => dismissNotice(true), []);
 
   const visible = NOTICE.enabled && !dismissed;
 
   const value = useMemo(
-    () => ({ visible, height: NOTICE.height, close }),
-    [visible, close],
+    () => ({ visible, height: NOTICE.height, close, hideForDay }),
+    [visible, close, hideForDay],
   );
 
   return (

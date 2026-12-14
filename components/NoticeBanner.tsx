@@ -11,17 +11,19 @@ import { NOTICE, useNotice } from "@/lib/notice";
  *   → 이음매 없이 반복 (LogoMarquee 와 같은 방식, animate-marquee 재사용).
  * - 마우스 호버 시 일시정지 / prefers-reduced-motion 이면 정지.
  * - NOTICE.href 를 채우면 배너 전체가 랜딩 페이지 링크가 되고, 공란이면 공지 문구만 표시.
- * - 우측 [X] 로 닫기. 문서 흐름의 맨 위에 sticky 로 붙어 스크롤해도 상단에 남는다.
+ * - 우측 [오늘 하루 그만보기] = 24시간 숨김 / [X] = 지금만 닫기(새로고침하면 다시 보임).
+ *   문서 흐름의 맨 위에 sticky 로 붙어 스크롤해도 상단에 남는다.
  * - 노출 여부·문구·링크·속도는 lib/notice.tsx 의 NOTICE 에서 관리.
  */
 export default function NoticeBanner() {
-  const { visible, close } = useNotice();
+  const { visible, close, hideForDay } = useNotice();
   const { lang } = useLang();
 
   if (!visible) return null;
 
   const message = lang === "EN" ? NOTICE.text.en : NOTICE.text.ko;
   const closeLabel = lang === "EN" ? "Close notice" : "공지 닫기";
+  const hideLabel = lang === "EN" ? "Hide for today" : "오늘 하루 그만보기";
 
   const href = NOTICE.href.trim();
   const isExternal = /^https?:\/\//i.test(href);
@@ -78,27 +80,38 @@ export default function NoticeBanner() {
 
       {linkOverlay}
 
-      {/* 닫기 — 배경이 배너와 같은 브랜드 컬러라 흐르는 문구가 자연스럽게 가려짐 */}
-      <button
-        type="button"
-        onClick={close}
-        aria-label={closeLabel}
-        title={closeLabel}
-        className="absolute inset-y-0 right-0 z-[2] flex cursor-pointer items-center bg-brand pl-6 pr-4 text-ink/70 transition-colors hover:text-ink md:pr-6"
-      >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          aria-hidden="true"
+      {/* 우측 버튼 묶음 — 배경이 배너와 같은 브랜드 컬러라 흐르는 문구가 자연스럽게 가려짐 */}
+      <div className="absolute inset-y-0 right-0 z-[2] flex cursor-default items-center bg-brand pl-4 md:pl-6">
+        {/* 오늘 하루 그만보기 — 24시간 동안 숨김 */}
+        <button
+          type="button"
+          onClick={hideForDay}
+          className="flex h-full cursor-pointer items-center whitespace-nowrap px-2 text-[12px] font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline md:text-[13px]"
         >
-          <path d="M1.5 1.5 L12.5 12.5 M12.5 1.5 L1.5 12.5" />
-        </svg>
-      </button>
+          {hideLabel}
+        </button>
+        {/* X — 지금만 닫기 (새로고침하면 다시 보임) */}
+        <button
+          type="button"
+          onClick={close}
+          aria-label={closeLabel}
+          title={closeLabel}
+          className="flex h-full cursor-pointer items-center pl-2 pr-4 text-ink/70 transition-colors hover:text-ink md:pr-6"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M1.5 1.5 L12.5 12.5 M12.5 1.5 L1.5 12.5" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }
