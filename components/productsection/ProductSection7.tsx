@@ -27,11 +27,17 @@ export default function ProductSection7() {
     <section className="py-24 md:py-32">
       {/* GLAMOTION 배너 — 페이드인
           좌우가 잘리지 않도록 항상 컨테이너 폭에 맞추고, 좁아지면 비율 유지한 채 축소
-          · 공지 배너(/product#glamotion)가 이 지점으로 착지 —
+          · 공지 배너(/product#glammotion)가 이 지점으로 착지 —
             scroll-mt 로 고정 네비게이션 바(+공지 배너) 아래에 오도록 내려준다. */}
-      <div id="glamotion" className="scroll-mt-[150px] md:scroll-mt-[170px]">
+      <div id="glammotion" className="scroll-mt-[150px] md:scroll-mt-[170px]">
+        {/* 예전 주소(/product#glamotion)로 들어와도 같은 자리로 내려오도록 남겨 둔 빈 이름표 */}
+        <span
+          id="glamotion"
+          aria-hidden="true"
+          className="block scroll-mt-[150px] md:scroll-mt-[170px]"
+        />
         <Reveal direction="fade" duration={3000}>
-          {/* 데스크톱 (md↑) — 국문 glamotion.png 1920×572 / 영문 glamotion_en.png 1924×572
+          {/* 데스크톱 (md↑) — 국문 glamotion.png 2064×572 / 영문 glamotion_en.png 2064×572
               (소제목 1줄) · KO·EN 의 가로 길이가 미세하게 달라 고정 aspect 대신
                 h-auto 로 각 이미지의 원본 비율을 따르게 한다.
               · 두 파일 모두 투명 여백 0px (캔버스 끝까지 내용) 이라 좌우 폭이 일치한다.
@@ -42,7 +48,7 @@ export default function ProductSection7() {
               src="/images/product/glamotion.png"
               alt="GLAMOTION — 포스트미 글래모션"
               altEn="GLAMOTION by POSTME"
-              width={1920}
+              width={2064}
               height={572}
               sizes="100vw"
               className="h-auto w-full"
