@@ -6,7 +6,7 @@ import { CONTACT_URL, DECK_PAGE } from "@/lib/links";
 import { T } from "@/lib/i18n";
 
 /* ============================================================
-   PRODUCT — SECTION 7 : GLAMOTION
+   PRODUCT — SECTION 7 : GLAMMOTION
    1) glamotion 배너 fade-in + 글로우 (소제목 문구는 이미지에 포함)
    2) 대표 클립 1개(왼쪽) + 카피(오른쪽)
    3) 인/아웃트로 브랜딩 카피 (같은 칼럼) + 클립 3개 나란히
@@ -17,15 +17,15 @@ const GUTTER = "px-6 sm:px-10 lg:px-20 xl:px-28";
 
 /** 하단 3컷 — homepage_glamotion_2 · 3 · 4 순서 */
 const CLIPS = [
-  { src: "/videos/homepage_glamotion_2.mp4", label: { ko: "글래모션 촬영 예시 1", en: "Glamotion sample 1" } },
-  { src: "/videos/homepage_glamotion_3.mp4", label: { ko: "글래모션 촬영 예시 2", en: "Glamotion sample 2" } },
-  { src: "/videos/homepage_glamotion_4.mp4", label: { ko: "글래모션 촬영 예시 3", en: "Glamotion sample 3" } },
+  { src: "/videos/homepage_glamotion_2.mp4", label: { ko: "글램모션 촬영 예시 1", en: "Glammotion sample 1" } },
+  { src: "/videos/homepage_glamotion_3.mp4", label: { ko: "글램모션 촬영 예시 2", en: "Glammotion sample 2" } },
+  { src: "/videos/homepage_glamotion_4.mp4", label: { ko: "글램모션 촬영 예시 3", en: "Glammotion sample 3" } },
 ] as const;
 
 export default function ProductSection7() {
   return (
     <section className="py-24 md:py-32">
-      {/* GLAMOTION 배너 — 페이드인
+      {/* GLAMMOTION 배너 — 페이드인
           좌우가 잘리지 않도록 항상 컨테이너 폭에 맞추고, 좁아지면 비율 유지한 채 축소
           · 공지 배너(/product#glammotion)가 이 지점으로 착지 —
             scroll-mt 로 고정 네비게이션 바(+공지 배너) 아래에 오도록 내려준다. */}
@@ -46,8 +46,8 @@ export default function ProductSection7() {
           <div className="mx-auto hidden w-full max-w-[1652px] md:block">
             <LangImage
               src="/images/product/glamotion.png"
-              alt="GLAMOTION — 포스트미 글래모션"
-              altEn="GLAMOTION by POSTME"
+              alt="GLAMMOTION — 포스트미 글램모션"
+              altEn="GLAMMOTION by POSTME"
               width={2064}
               height={572}
               sizes="100vw"
@@ -64,8 +64,8 @@ export default function ProductSection7() {
           <div className="relative left-1/2 w-[133%] max-w-none -translate-x-1/2 md:hidden">
             <LangImage
               src="/images/product/glamotion_m.png"
-              alt="GLAMOTION — 포스트미 글래모션"
-              altEn="GLAMOTION by POSTME"
+              alt="GLAMMOTION — 포스트미 글램모션"
+              altEn="GLAMMOTION by POSTME"
               width={1376}
               height={561}
               sizes="133vw"
@@ -81,7 +81,7 @@ export default function ProductSection7() {
           <Reveal direction="left" className="w-full">
             <InViewVideo
               src="/videos/homepage_glamotion_1.mp4"
-              label="글래모션 대표 촬영 영상"
+              label="글램모션 대표 촬영 영상"
               className="max-w-[496px] rounded-2xl md:ml-auto"
             />
           </Reveal>
@@ -102,10 +102,10 @@ export default function ProductSection7() {
                     <>
                       시상식부터 브랜드 팝업까지 다양한 이벤트 현장에서
                       <br className="hidden md:block" />
-                      Glamotion은 당신이 서 있는 모든 무대를 압도적인 주인공의 순간으로 만듭니다.
+                      Glammotion은 당신이 서 있는 모든 무대를 압도적인 주인공의 순간으로 만듭니다.
                     </>
                   }
-                  en="From award ceremonies to brand pop-ups, at every kind of event, Glamotion turns every stage you stand on into a commanding starring moment."
+                  en="From award ceremonies to brand pop-ups, at every kind of event, Glammotion turns every stage you stand on into a commanding starring moment."
                 />
               </p>
             </Reveal>
@@ -139,14 +139,14 @@ export default function ProductSection7() {
             <T
               ko={
                 <>
-                  Glamotion만의 감각적인 슬로모션 연출로
+                  Glammotion만의 감각적인 슬로모션 연출로
                   <br className="hidden md:block" />
                   매 순간을 영화 속 주인공처럼 사로잡는 비주얼 콘텐츠를 선사합니다.
                 </>
               }
               en={
                 <>
-                  Captivate your audience with Glamotion&apos;s signature slow motion,
+                  Captivate your audience with Glammotion&apos;s signature slow motion,
                   <br className="hidden md:block" />
                   transforming every moment into a cinematic main-character experience.
                 </>
